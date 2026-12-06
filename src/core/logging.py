@@ -37,8 +37,11 @@ def setup_logger():
         )
 
     pid = os.getpid()
-    # log_file = settings.LOG_DIR / 'duchess_{time:YYYY-MM-DD}.log'
-    log_file = settings.LOG_DIR / f'duchess_{{time:YYYY-MM-DD}}_{pid}.log'
+
+    if env == 'development':
+        log_file = settings.LOG_DIR / 'prowess_{time:YYYY-MM-DD}.log'
+    else:
+        log_file = settings.LOG_DIR / f'prowess_{{time:YYYY-MM-DD}}_{pid}.log'
 
     logger.add(
         log_file,
