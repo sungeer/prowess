@@ -2,7 +2,7 @@ from src import settings
 from src.core.response import ok
 
 
-def liveness():
+def liveness(request):
     data = {
         'env': settings.ENVIRONMENT,
         'version': settings.VERSION,

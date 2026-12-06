@@ -1,30 +1,46 @@
-from flask import Flask
+from werkzeug.wrappers import Request
 
-from src.core.logging import setup_logger
 from src.core.db import db
+from src.core.errors import error_payload
 from src.core.http import http
-from src.core.errors import register_errors
-from src.core.request_id import register_request_id
-from src.utils.serial import JSONExtendProvider
-from src.routes import register_routes
+from src.core.logging import setup_logger
+from src.core.request_id import request_id
+from src.core.response import dumps
+from src.routes import url_map
+from src.routes import views
+
+
+def _dispatch(request):
+    endpoint, values = url_map.bind_to_environ(request.environ).match()
+
+    if request.method == 'OPTIONS':
+        return None, 204, {'Allow': 'POST, OPTIONS'}
+
+    result = views[endpoint](request, **values)
+    if isinstance(result, tuple):
+        payload, status = result
+    else:
+        payload, status = result, 200
+    return payload, status, {}
+
+
+def _app(request):
+    with request_id() as rid:
+        try:
+            payload, status, headers = _dispatch(request)
+            resp = dumps(payload, status, headers)
+        except Exception as exc:
+            payload, status, headers = error_payload(exc, request)
+            resp = dumps(payload, status, headers)
+        resp.headers['X-Request-ID'] = rid
+        return resp
+
+
+app = Request.application(_app)
 
 
 def create_app():
-    app = Flask(
-        __name__,
-        static_folder=None,
-        template_folder=None
-    )
-
-    app.json = JSONExtendProvider(app)
-
-    app.json.ensure_ascii = False
-    app.json.sort_keys = False  # key 不按字母序重排
-
     setup_logger()
-    register_errors(app)
-    register_request_id(app)
-    register_routes(app)
 
     db.init()
     http.init()

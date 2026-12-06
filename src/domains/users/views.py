@@ -1,4 +1,3 @@
-from flask import request
 from loguru import logger
 
 from src.core.response import ok
@@ -6,7 +5,7 @@ from src.domains.users import service
 from src.utils import validate
 
 
-def get_user():
+def get_user(request):
     data = validate.require_body(request)  # dict
 
     user_id = validate.require_int(data, 'user_id')
@@ -15,7 +14,7 @@ def get_user():
     return ok(data=user)
 
 
-def get_user_by_username():
+def get_user_by_username(request):
     data = validate.require_body(request)  # dict
 
     username = validate.require_str(data, 'username')
@@ -24,7 +23,7 @@ def get_user_by_username():
     return ok(data=user)
 
 
-def get_user_by_email():
+def get_user_by_email(request):
     data = validate.require_body(request)  # dict
 
     email = validate.require_str(data, 'email')
@@ -33,7 +32,7 @@ def get_user_by_email():
     return ok(data=user)
 
 
-def list_users():
+def list_users(request):
     data = validate.require_body(request)  # dict
 
     limit = validate.optional_int(data, 'limit', 20)
@@ -47,14 +46,14 @@ def list_users():
     return ok(data=users)
 
 
-def count_users():
+def count_users(request):
     validate.require_body(request)  # dict
 
     total = service.count_users()
     return ok(data={'total': total})
 
 
-def create_user():
+def create_user(request):
     data = validate.require_body(request)  # dict
 
     username = validate.require_str(data, 'username')
@@ -68,7 +67,7 @@ def create_user():
     return ok(data=data)
 
 
-def update_user():
+def update_user(request):
     data = validate.require_body(request)  # dict
 
     user_id = validate.require_int(data, 'user_id')
@@ -79,7 +78,7 @@ def update_user():
     return ok(data=user)
 
 
-def delete_user():
+def delete_user(request):
     data = validate.require_body(request)  # dict
 
     user_id = validate.require_int(data, 'user_id')

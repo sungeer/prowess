@@ -1,10 +1,14 @@
 import logging
 
+from werkzeug.serving import run_simple
+
 from app import app
 
 logging.getLogger('werkzeug').disabled = True
 
-app.run(
-    host='127.0.0.1',
-    port=8848
+run_simple(
+    '127.0.0.1',
+    8848,
+    app,
+    threaded=True,
 )

@@ -1,6 +1,6 @@
 # prowess
 
-*An api built with Flask.*
+*An api built with Werkzeug.*
 
 ## Installation
 
@@ -19,8 +19,8 @@ $ pip install -r requirements.txt
 ```
 then run:
 ```
-$ flask run
-* Running on http://127.0.0.1:5000/
+$ python dev.py
+* Running on http://127.0.0.1:8848/
 ```
 
 ## License
