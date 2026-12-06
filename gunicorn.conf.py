@@ -7,13 +7,13 @@ bind = '0.0.0.0:8848'
 chdir = '/srv/duchess'
 pidfile = '/srv/run/duchess.pid'
 
-preload_app = False  # 严禁修改
+preload_app = False  # don't modify
 
 workers = 1
-worker_class = 'gthread'  # 启用多线程
+worker_class = 'gthread'  # enable multithreading
 threads = 12
 
-max_requests = 100000  # 10 万
-max_requests_jitter = 10000  # 10% 抖动
+max_requests = 100000  # a hundred thousand
+max_requests_jitter = 10000  # 10% jitter
 
 errorlog = '/srv/logs/gunicorn.log'

@@ -36,13 +36,12 @@ def _app(request):
         return resp
 
 
-app = Request.application(_app)
-
-
 def create_app():
     setup_logger()
 
     db.init()
     http.init()
+
+    app = Request.application(_app)
 
     return app
